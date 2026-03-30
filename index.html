@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Message Revealed! 🏕️</title>
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ── Background ── */
+        body {
+            background: radial-gradient(ellipse at 50% 0%, #1a1040 0%, #080820 60%);
+            min-height: 100vh;
+            font-family: Georgia, 'Palatino Linotype', Palatino, serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ── Stars (injected by JS) ── */
+        .star {
+            position: fixed;
+            border-radius: 50%;
+            background: #fff;
+            animation: twinkle var(--dur) ease-in-out infinite alternate;
+            animation-delay: var(--delay);
+        }
+
+        @keyframes twinkle {
+            0%   { opacity: 0.1; transform: scale(0.7); }
+            100% { opacity: 1;   transform: scale(1.3); }
+        }
+
+        /* ── Shooting stars ── */
+        .shooting-star {
+            position: fixed;
+            top: var(--top);
+            left: -60px;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ffffffcc, white);
+            border-radius: 2px;
+            animation: shoot var(--speed) linear infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+        }
+
+        @keyframes shoot {
+            0%   { transform: translateX(0)      translateY(0)      rotate(20deg); opacity: 0; }
+            5%   { opacity: 1; }
+            80%  { opacity: 0.6; }
+            100% { transform: translateX(115vw)  translateY(60vh)   rotate(20deg); opacity: 0; }
+        }
+
+        /* ── Page layout ── */
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px 60px;
+        }
+
+        /* ── Campfire ── */
+        .campfire {
+            font-size: 4.5rem;
+            line-height: 1;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 0 18px #ff6600);
+            animation: flicker 1.8s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+        }
+
+        @keyframes flicker {
+            0%   { transform: scale(1)    rotate(-2deg); filter: drop-shadow(0 0 12px #ff5500); }
+            25%  { transform: scale(1.06) rotate(1deg);  filter: drop-shadow(0 0 28px #ff8800); }
+            60%  { transform: scale(0.97) rotate(-1deg); filter: drop-shadow(0 0 20px #ffaa00); }
+            100% { transform: scale(1.04) rotate(2deg);  filter: drop-shadow(0 0 35px #ff4400); }
+        }
+
+        /* ── Letter card ── */
+        .letter-card {
+            position: relative;
+            background: #fefae0;
+            background-image:
+                radial-gradient(ellipse at 25% 15%, rgba(255,255,180,0.35) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 85%, rgba(210,175,100,0.25) 0%, transparent 55%);
+            max-width: 700px;
+            width: 100%;
+            border-radius: 3px;
+            padding: 54px 58px 46px;
+            box-shadow:
+                0 0 0 1px #c9a03a,
+                0 0 0 5px #7a530a,
+                0 0 50px rgba(255, 155, 20, 0.35),
+                0 25px 70px rgba(0, 0, 0, 0.55);
+
+            /* The invisible-ink reveal */
+            animation: inkReveal 3.8s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+        }
+
+        @keyframes inkReveal {
+            0% {
+                opacity: 0;
+                filter: sepia(1) brightness(0.08) saturate(4);
+                box-shadow:
+                    0 0 0 1px #c9a03a,
+                    0 0 0 5px #7a530a,
+                    0 0 100px rgba(255, 130, 0, 1),
+                    0 25px 70px rgba(0, 0, 0, 0.55);
+            }
+            15% {
+                opacity: 0.6;
+                filter: sepia(1) brightness(0.4) saturate(3);
+                box-shadow:
+                    0 0 0 1px #c9a03a,
+                    0 0 0 5px #7a530a,
+                    0 0 80px rgba(255, 145, 0, 0.85),
+                    0 25px 70px rgba(0, 0, 0, 0.55);
+            }
+            40% {
+                opacity: 1;
+                filter: sepia(0.7) brightness(0.75) saturate(2);
+            }
+            70% {
+                filter: sepia(0.25) brightness(0.95) saturate(1.2);
+                box-shadow:
+                    0 0 0 1px #c9a03a,
+                    0 0 0 5px #7a530a,
+                    0 0 55px rgba(255, 155, 20, 0.45),
+                    0 25px 70px rgba(0, 0, 0, 0.55);
+            }
+            100% {
+                opacity: 1;
+                filter: none;
+                box-shadow:
+                    0 0 0 1px #c9a03a,
+                    0 0 0 5px #7a530a,
+                    0 0 50px rgba(255, 155, 20, 0.3),
+                    0 25px 70px rgba(0, 0, 0, 0.55);
+            }
+        }
+
+        /* Decorative corner glyphs */
+        .letter-card::before {
+            content: '✦';
+            position: absolute;
+            top: 14px; left: 18px;
+            color: #c9a03a;
+            font-size: 1.2rem;
+            opacity: 0.55;
+        }
+        .letter-card::after {
+            content: '✦';
+            position: absolute;
+            bottom: 14px; right: 18px;
+            color: #c9a03a;
+            font-size: 1.2rem;
+            opacity: 0.55;
+        }
+
+        /* "TOP SECRET" stamp */
+        .stamp {
+            position: absolute;
+            top: -18px;
+            right: 32px;
+            background: #b92b1a;
+            color: #fff;
+            font-family: 'Arial Black', Impact, sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 5px 14px 4px;
+            border-radius: 2px;
+            transform: rotate(3deg);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.4);
+            animation: stampPop 0.5s 3.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+        }
+
+        @keyframes stampPop {
+            from { opacity: 0; transform: rotate(3deg) scale(2.5); }
+            to   { opacity: 1; transform: rotate(3deg) scale(1); }
+        }
+
+        /* ── Letter content ── */
+        .eyebrow {
+            text-align: center;
+            font-size: 0.78rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #9a6c14;
+            margin-bottom: 10px;
+        }
+
+        .letter-title {
+            text-align: center;
+            font-family: 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
+            font-size: 2.8rem;
+            line-height: 1.15;
+            color: #4a1a08;
+            margin-bottom: 26px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.12);
+        }
+
+        .divider {
+            width: 85%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #c9a03a 30%, #c9a03a 70%, transparent);
+            margin: 0 auto 32px;
+        }
+
+        .letter-body {
+            font-size: 1.08rem;
+            line-height: 1.85;
+            color: #2a1608;
+        }
+
+        .greeting {
+            font-size: 1.18rem;
+            margin-bottom: 20px;
+            color: #3a1e0a;
+        }
+
+        .letter-body p {
+            margin-bottom: 18px;
+        }
+
+        .letter-body em {
+            font-style: italic;
+            color: #5c2a0e;
+        }
+
+        .letter-body strong {
+            color: #3d1a05;
+        }
+
+        /* Camp name highlight */
+        .camp-name {
+            font-weight: bold;
+            color: #5c2a0e;
+            border-bottom: 1.5px dashed #c9a03a;
+        }
+
+        /* ── Closing / Signature ── */
+        .closing {
+            margin-top: 32px;
+        }
+
+        .sign-off {
+            font-style: italic;
+            color: #3a1e0a;
+            margin-bottom: 6px;
+        }
+
+        .signature {
+            font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+            font-size: 1.85rem;
+            font-style: italic;
+            color: #4a1a08;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .sig-title {
+            font-size: 0.88rem;
+            color: #9a6c14;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── Postscript ── */
+        .postscript {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(201, 160, 58, 0.45);
+            font-size: 0.96rem;
+            color: #5c3a1e;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* ── Twinkling stars row ── */
+        .star-row {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 1.3rem;
+            letter-spacing: 0.15em;
+        }
+
+        .star-row span {
+            display: inline-block;
+            animation: starPulse 2.2s ease-in-out infinite alternate;
+        }
+        .star-row span:nth-child(1) { animation-delay: 0s; }
+        .star-row span:nth-child(2) { animation-delay: 0.44s; }
+        .star-row span:nth-child(3) { animation-delay: 0.88s; }
+        .star-row span:nth-child(4) { animation-delay: 1.32s; }
+        .star-row span:nth-child(5) { animation-delay: 1.76s; }
+
+        @keyframes starPulse {
+            0%   { transform: scale(0.75); opacity: 0.5; }
+            100% { transform: scale(1.35); opacity: 1; }
+        }
+
+        /* ── Mobile ── */
+        @media (max-width: 580px) {
+            .campfire       { font-size: 3.2rem; }
+            .letter-card    { padding: 38px 26px 36px; }
+            .letter-title   { font-size: 2rem; }
+            .letter-body    { font-size: 1rem; }
+            .stamp          { right: 18px; top: -16px; }
+        }
+
+        @media (max-width: 380px) {
+            .letter-title   { font-size: 1.7rem; }
+            .signature      { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <div class="campfire">🔥</div>
+
+    <div class="letter-card">
+
+        <div class="stamp">Top Secret</div>
+
+        <p class="eyebrow">— The invisible ink has been revealed —</p>
+        <h1 class="letter-title">You Found It!&nbsp;&nbsp;🏕️</h1>
+        <div class="divider"></div>
+
+        <div class="letter-body">
+            <p class="greeting">Dear Explorer,</p>
+
+            <p>
+                If you are reading these words right now, it means you have done something truly remarkable.
+                You followed the clues, trusted your instincts, and never gave up — even when the path
+                was hidden. <em>That takes a real adventurer.</em>
+            </p>
+
+            <p>
+                This message was written in invisible ink, tucked away where only the most determined
+                campers would ever find it. And here you are. Out of everyone at
+                <span class="camp-name">[CAMP NAME]</span> this summer, <strong>you</strong> are the one
+                holding this secret.
+            </p>
+
+            <p>
+                Here's something we want you to know, straight from the heart:
+            </p>
+
+            <p>
+                The greatest treasure of this summer was never at the end of a trail or hidden inside
+                a secret message. It's been with you all along — every laugh shared around the fire,
+                every friendship made under these stars, every moment you faced something scary and
+                kept going anyway. <em>That's what <span class="camp-name">[CAMP NAME]</span> is all about.</em>
+            </p>
+
+            <p>
+                You have shown us courage, cleverness, and a spirit of adventure that will carry you
+                far beyond these cabins and trails. We could not be more proud of the explorer
+                you are becoming.
+            </p>
+
+            <p>
+                Keep asking questions. Keep looking closer. Keep being <strong>exactly</strong> who you are.
+            </p>
+        </div>
+
+        <div class="closing">
+            <p class="sign-off">With pride and adventure always,</p>
+            <div class="signature">[CAMP DIRECTOR NAME]</div>
+            <div class="sig-title">Director &nbsp;·&nbsp; <span class="camp-name">[CAMP NAME]</span> &nbsp;·&nbsp; Summer [YEAR]</div>
+        </div>
+
+        <div class="postscript">
+            📜 <strong>P.S.</strong> — Show this page to your counselor today to claim your secret
+            reward. You have truly earned it, Explorer. The adventure doesn't end here. 🌟
+        </div>
+
+        <div class="star-row">
+            <span>⭐</span><span>✨</span><span>🌟</span><span>✨</span><span>⭐</span>
+        </div>
+
+    </div><!-- /.letter-card -->
+
+</div><!-- /.page-wrapper -->
+
+<script>
+(function () {
+    // ── Twinkling background stars ──────────────────────────────────────
+    const STAR_COUNT = 180;
+    const frag = document.createDocumentFragment();
+
+    for (let i = 0; i < STAR_COUNT; i++) {
+        const el = document.createElement('div');
+        el.className = 'star';
+        const size = Math.random() * 2.8 + 0.6;
+        el.style.cssText =
+            `width:${size}px;height:${size}px;` +
+            `top:${(Math.random() * 100).toFixed(2)}vh;` +
+            `left:${(Math.random() * 100).toFixed(2)}vw;` +
+            `--dur:${(Math.random() * 3 + 1.2).toFixed(2)}s;` +
+            `--delay:${(Math.random() * 5).toFixed(2)}s;` +
+            `opacity:${(Math.random() * 0.4 + 0.1).toFixed(2)};`;
+        frag.appendChild(el);
+    }
+
+    // ── Shooting stars ───────────────────────────────────────────────────
+    const SHOOTER_COUNT = 3;
+    for (let i = 0; i < SHOOTER_COUNT; i++) {
+        const el = document.createElement('div');
+        el.className = 'shooting-star';
+        el.style.cssText =
+            `--top:${(Math.random() * 50).toFixed(1)}vh;` +
+            `--speed:${(Math.random() * 5 + 8).toFixed(1)}s;` +
+            `--delay:${(Math.random() * 14 + 2).toFixed(1)}s;`;
+        frag.appendChild(el);
+    }
+
+    document.body.appendChild(frag);
+})();
+</script>
+
+</body>
+</html>
