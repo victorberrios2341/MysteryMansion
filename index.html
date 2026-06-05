@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secret Message Revealed! 🏕️</title>
+    <title>Bell’s Final Message</title>
     <style>
         *, *::before, *::after {
             margin: 0;
@@ -67,21 +67,21 @@
             padding: 50px 20px 60px;
         }
 
-        /* ── Campfire ── */
+        /* ── Candle / final clue icon ── */
         .campfire {
             font-size: 4.5rem;
             line-height: 1;
             margin-bottom: 24px;
-            filter: drop-shadow(0 0 18px #ff6600);
+            filter: drop-shadow(0 0 18px #ffcc66);
             animation: flicker 1.8s ease-in-out infinite alternate;
             transform-origin: bottom center;
         }
 
         @keyframes flicker {
-            0%   { transform: scale(1)    rotate(-2deg); filter: drop-shadow(0 0 12px #ff5500); }
-            25%  { transform: scale(1.06) rotate(1deg);  filter: drop-shadow(0 0 28px #ff8800); }
-            60%  { transform: scale(0.97) rotate(-1deg); filter: drop-shadow(0 0 20px #ffaa00); }
-            100% { transform: scale(1.04) rotate(2deg);  filter: drop-shadow(0 0 35px #ff4400); }
+            0%   { transform: scale(1)    rotate(-2deg); filter: drop-shadow(0 0 12px #ffaa33); }
+            25%  { transform: scale(1.06) rotate(1deg);  filter: drop-shadow(0 0 28px #ffdd88); }
+            60%  { transform: scale(0.97) rotate(-1deg); filter: drop-shadow(0 0 20px #ffd36b); }
+            100% { transform: scale(1.04) rotate(2deg);  filter: drop-shadow(0 0 35px #ffb347); }
         }
 
         /* ── Letter card ── */
@@ -91,7 +91,7 @@
             background-image:
                 radial-gradient(ellipse at 25% 15%, rgba(255,255,180,0.35) 0%, transparent 55%),
                 radial-gradient(ellipse at 75% 85%, rgba(210,175,100,0.25) 0%, transparent 55%);
-            max-width: 700px;
+            max-width: 760px;
             width: 100%;
             border-radius: 3px;
             padding: 54px 58px 46px;
@@ -165,7 +165,7 @@
             opacity: 0.55;
         }
 
-        /* "TOP SECRET" stamp */
+        /* "FINAL RECORD" stamp */
         .stamp {
             position: absolute;
             top: -18px;
@@ -240,11 +240,13 @@
             color: #3d1a05;
         }
 
-        /* Camp name highlight */
-        .camp-name {
-            font-weight: bold;
-            color: #5c2a0e;
-            border-bottom: 1.5px dashed #c9a03a;
+        .truth-line {
+            margin: 26px 0;
+            padding: 18px 20px;
+            border-left: 4px solid #c9a03a;
+            background: rgba(201, 160, 58, 0.14);
+            font-size: 1.16rem;
+            line-height: 1.65;
         }
 
         /* ── Closing / Signature ── */
@@ -313,6 +315,7 @@
             .letter-card    { padding: 38px 26px 36px; }
             .letter-title   { font-size: 2rem; }
             .letter-body    { font-size: 1rem; }
+            .truth-line     { font-size: 1.04rem; padding: 14px 16px; }
             .stamp          { right: 18px; top: -16px; }
         }
 
@@ -326,67 +329,90 @@
 
 <div class="page-wrapper">
 
-    <div class="campfire">🔥</div>
+    <div class="campfire">🕯️</div>
 
     <div class="letter-card">
 
-        <div class="stamp">Top Secret</div>
+        <div class="stamp">Final Record</div>
 
         <p class="eyebrow">— The invisible ink has been revealed —</p>
-        <h1 class="letter-title">You Found It!&nbsp;&nbsp;🏕️</h1>
+        <h1 class="letter-title">Bell’s Final Message</h1>
         <div class="divider"></div>
 
         <div class="letter-body">
-            <p class="greeting">Dear Explorer,</p>
+            <p class="greeting">To the ones who kept looking,</p>
 
             <p>
-                If you are reading these words right now, it means you have done something truly remarkable.
-                You followed the clues, trusted your instincts, and never gave up — even when the path
-                was hidden. <em>That takes a real adventurer.</em>
+                If you are reading this, then the artifact has already been opened.
+                You have seen what so many before you refused to accept:
+                there was no gold inside. No fortune. No easy answer waiting in the dark.
             </p>
 
             <p>
-                This message was written in invisible ink, tucked away where only the most determined
-                campers would ever find it. And here you are. Out of everyone at
-                <span class="camp-name">[CAMP NAME]</span> this summer, <strong>you</strong> are the one
-                holding this secret.
+                That was never a mistake.
             </p>
 
             <p>
-                Here's something we want you to know, straight from the heart:
+                I built this mansion to protect something more important than treasure.
+                Not because it was powerful, but because it was fragile. The truth can be hidden,
+                twisted, rushed past, or stolen by those who only care about being first.
+                So I left behind a test.
             </p>
 
             <p>
-                The greatest treasure of this summer was never at the end of a trail or hidden inside
-                a secret message. It's been with you all along — every laugh shared around the fire,
-                every friendship made under these stars, every moment you faced something scary and
-                kept going anyway. <em>That's what <span class="camp-name">[CAMP NAME]</span> is all about.</em>
+                Some would chase the artifact. Some would see an empty note and give up.
+                Some would take what was never truly theirs and believe they had won.
+                But the right minds would do what engineers and detectives must always do:
+                question what they see, test what they think they know, and keep searching
+                when the first answer is not enough.
             </p>
 
             <p>
-                You have shown us courage, cleverness, and a spirit of adventure that will carry you
-                far beyond these cabins and trails. We could not be more proud of the explorer
-                you are becoming.
+                You restored broken systems. You decoded warnings. You rebuilt what failed.
+                You followed evidence instead of assumptions. Most importantly, you worked together.
+                Every locked door, hidden message, strange material, and impossible mechanism was
+                meant to teach you the same lesson:
+            </p>
+
+            <p class="truth-line">
+                <strong>The greatest discoveries do not belong to the person who grabs the prize first.
+                They belong to the people who seek the truth.</strong>
             </p>
 
             <p>
-                Keep asking questions. Keep looking closer. Keep being <strong>exactly</strong> who you are.
+                That is why the artifact was empty. It could only disappoint the greedy.
+                But to those who looked closer, it became a doorway.
+            </p>
+
+            <p>
+                You were never here to inherit my treasure.
+                You were here to become the kind of people who could build something better with it.
+            </p>
+
+            <p>
+                Carry that with you beyond this mansion. Ask better questions. Build carefully.
+                Listen to your team. Be brave enough to be wrong, and curious enough to try again.
+                The world will always have locked doors.
+            </p>
+
+            <p>
+                I hope you keep opening them.
             </p>
         </div>
 
         <div class="closing">
-            <p class="sign-off">With pride and adventure always,</p>
-            <div class="signature">[CAMP DIRECTOR NAME]</div>
-            <div class="sig-title">Director &nbsp;·&nbsp; <span class="camp-name">[CAMP NAME]</span> &nbsp;·&nbsp; Summer [YEAR]</div>
+            <p class="sign-off">With hope for what you will discover next,</p>
+            <div class="signature">Professor Bell</div>
+            <div class="sig-title">Inventor of Bell Mansion</div>
         </div>
 
         <div class="postscript">
-            📜 <strong>P.S.</strong> — Show this page to your counselor today to claim your secret
-            reward. You have truly earned it, Explorer. The adventure doesn't end here. 🌟
+            <strong>P.S.</strong> — Tell your benefactor this: the mansion is at peace not because the mystery ended,
+            but because the truth was finally found.
         </div>
 
         <div class="star-row">
-            <span>⭐</span><span>✨</span><span>🌟</span><span>✨</span><span>⭐</span>
+            <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
         </div>
 
     </div><!-- /.letter-card -->
